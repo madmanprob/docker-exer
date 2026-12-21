@@ -2,7 +2,7 @@ services:
   mongodb-dev:
     image: mongo:8
     volumes:
-      - mongo-data:/data/db
+      - mongodb_data:/data/db
     networks:
       - backend
 
@@ -18,7 +18,7 @@ services:
       - backend
 
 volumes:
-  mongo-data:
+  mongodb_data:
 
 networks:
   backend:
