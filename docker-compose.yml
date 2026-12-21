@@ -1,0 +1,24 @@
+services:
+  mongodb-dev:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - backend
+
+  springboot-app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb-dev:27017/test
+    depends_on:
+      - mongodb-dev
+    networks:
+      - backend
+
+volumes:
+  mongo-data:
+
+networks:
+  backend:
