@@ -19,6 +19,10 @@ services:
 
 volumes:
   mongodb_data:
+    external: true
+    name: mongodb_data
 
 networks:
   backend:
+    external: true
+    name: backend
